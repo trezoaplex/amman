@@ -22,7 +22,7 @@ running validator.
 ## API
 
 Aside from providing a CLI for various tasks, amman also provides commonly used actions,
-transactions, asserts and more via an API. Please find the [API docs here](https://metaplex-foundation.github.io/amman/docs/).
+transactions, asserts and more via an API. Please find the [API docs here](https://trezoaplex-foundation.github.io/amman/docs/).
 
 ## CLI
 

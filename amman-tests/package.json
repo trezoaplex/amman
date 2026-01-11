@@ -12,7 +12,7 @@
     "lint": "prettier -c ./tests/",
     "lint:fix": "prettier --write ./tests"
   },
-  "repository": "git@github.com:metaplex-foundation/amman.git",
+  "repository": "git@github.com:trezoaplex-foundation/amman.git",
   "author": "Thorsten Lorenz <thlorenz@gmx.de>",
   "license": "Apache-2.0",
   "private": true,
