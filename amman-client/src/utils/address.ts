@@ -1,12 +1,12 @@
-import { PublicKey } from '@solana/web3.js'
+import { PublicKey } from '@trezoa/web3.js'
 
-const captureSolanaAddressRx = /(\b[0-9a-zA-Z]{43,88})\b/g
+const captureTrezoaAddressRx = /(\b[0-9a-zA-Z]{43,88})\b/g
 
 /**
- * Checks if a string is valid base58 Solana via a Regex.
+ * Checks if a string is valid base58 Trezoa via a Regex.
  * @private
  */
-export function isValidSolanaAddress(address: string) {
+export function isValidTrezoaAddress(address: string) {
   return /^[0-9a-zA-Z]{43,88}$/.test(address)
 }
 
@@ -15,7 +15,7 @@ export function isValidSolanaAddress(address: string) {
  * @private
  */
 export function isValidPublicKeyAddress(address: string) {
-  if (!isValidSolanaAddress(address) || address.length > 44) return false
+  if (!isValidTrezoaAddress(address) || address.length > 44) return false
   try {
     new PublicKey(address)
     return true
@@ -43,16 +43,16 @@ export function isSignatureAddress(
   return address.type === 'signature'
 }
 
-export function extractSolanaAddresses(text: string): Address[] {
-  const matches = text.match(captureSolanaAddressRx) ?? []
+export function extractTrezoaAddresses(text: string): Address[] {
+  const matches = text.match(captureTrezoaAddressRx) ?? []
 
   return matches
     .slice(0)
-    .map(identifySolanaAddress)
+    .map(identifyTrezoaAddress)
     .filter((x) => x != null) as Address[]
 }
 
-export function identifySolanaAddress(maybeAddress: string): Address | null {
+export function identifyTrezoaAddress(maybeAddress: string): Address | null {
   if (maybeAddress.length <= 44)
     return { type: 'publicKey', value: maybeAddress }
   if (maybeAddress.length >= 87)

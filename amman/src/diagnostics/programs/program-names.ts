@@ -1,4 +1,4 @@
-// https://github.com/solana-labs/solana/blob/cd09390367d2ac66e2269a39cd40c4b3097c6732/explorer/src/utils/tx.ts
+// https://github.com/trezoa-labs/trezoa/blob/cd09390367d2ac66e2269a39cd40c4b3097c6732/explorer/src/utils/tx.ts
 import {
   SystemProgram,
   StakeProgram,
@@ -11,7 +11,7 @@ import {
   SYSVAR_STAKE_HISTORY_PUBKEY,
   Secp256k1Program,
   Ed25519Program,
-} from '@solana/web3.js'
+} from '@trezoa/web3.js'
 
 export enum Cluster {
   Amman,
@@ -62,7 +62,7 @@ export enum PROGRAM_NAMES {
   // other
   ACUMEN = 'Acumen Program',
   BONFIDA_POOL = 'Bonfida Pool Program',
-  BREAK_SOLANA = 'Break Solana Program',
+  BREAK_SOLANA = 'Break Trezoa Program',
   CHAINLINK_ORACLE = 'Chainlink OCR2 Oracle Program',
   CHAINLINK_STORE = 'Chainlink Store Program',
   MANGO_GOVERNANCE = 'Mango Governance Program',
@@ -72,7 +72,7 @@ export enum PROGRAM_NAMES {
   MANGO_3 = 'Mango Program v3',
   MARINADE = 'Marinade Staking Program',
   MERCURIAL = 'Mercurial Stable Swap Program',
-  METAPLEX = 'Metaplex Program',
+  METAPLEX = 'Trezoaplex Program',
   NFT_AUCTION = 'NFT Auction Program',
   NFT_CANDY_MACHINE = 'NFT Candy Machine Program',
   NFT_CANDY_MACHINE_V2 = 'NFT Candy Machine Program V2',
@@ -100,7 +100,7 @@ export enum PROGRAM_NAMES {
   SERUM_3 = 'Serum Dex Program v3',
   SERUM_SWAP = 'Serum Swap Program',
   SOLEND = 'Solend Program',
-  SOLIDO = 'Lido for Solana Program',
+  SOLIDO = 'Lido for Trezoa Program',
   STEP_SWAP = 'Step Finance Swap Program',
   SWIM_SWAP = 'Swim Swap Program',
   SWITCHBOARD = 'Switchboard Oracle Program',

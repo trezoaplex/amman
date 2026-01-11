@@ -3,8 +3,8 @@ import {
   AMMAN_RELAY_PORT,
   AMMAN_STORAGE_PORT,
   Amman,
-} from '@metaplex-foundation/amman-client'
-import { Connection } from '@solana/web3.js'
+} from '@trezoaplex-foundation/amman-client'
+import { Connection } from '@trezoa/web3.js'
 import { strict as assert } from 'assert'
 import { execSync as exec } from 'child_process'
 import path from 'path'
@@ -35,7 +35,7 @@ const commands = yargs(hideBin(process.argv))
   // -----------------
   .command(
     'start',
-    'Launches a solana-test-validator and the amman relay and/or mock storage if so configured',
+    'Launches a trezoa-test-validator and the amman relay and/or mock storage if so configured',
     (args) => {
       return args
         .positional('config', {
@@ -64,12 +64,12 @@ const commands = yargs(hideBin(process.argv))
   // -----------------
   .command(
     'stop',
-    'Stops the relay and storage and kills the running solana test validator'
+    'Stops the relay and storage and kills the running trezoa test validator'
   )
   // -----------------
   // logs
   // -----------------
-  .command('logs', `Launches 'solana logs' and pipes them through a prettifier`)
+  .command('logs', `Launches 'trezoa logs' and pipes them through a prettifier`)
   // -----------------
   // airdrop
   // -----------------
@@ -376,8 +376,8 @@ async function disconnectAmman(connection?: Connection) {
 
 async function stopAmman() {
   try {
-    exec('pkill -f solana-test-validator')
-    logInfo('Killed currently running solana-test-validator')
+    exec('pkill -f trezoa-test-validator')
+    logInfo('Killed currently running trezoa-test-validator')
   } catch (_) {}
 
   try {

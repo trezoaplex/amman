@@ -69,8 +69,8 @@ export function runHelp() {
   Usage:
     amman run -- <command with labels prefixed with +>
 
-  Examples:
-    amman run -- spl-token balance +token --owner +owner
-    amman run -- solana balance +token
+  Exatples:
+    amman run -- tpl-token balance +token --owner +owner
+    amman run -- trezoa balance +token
 `
 }

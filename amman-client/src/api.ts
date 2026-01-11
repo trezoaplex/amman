@@ -1,10 +1,10 @@
-import { ErrorResolver } from '@metaplex-foundation/cusper'
+import { ErrorResolver } from '@trezoaplex-foundation/cusper'
 import {
   Connection,
   Keypair,
-  LAMPORTS_PER_SOL,
+  LAMPORTS_PER_TRZ,
   PublicKey,
-} from '@solana/web3.js'
+} from '@trezoa/web3.js'
 import { AccountDataSerializer } from './assets/account-data-serializer'
 import { MutableAccount } from './assets/persistence'
 import {
@@ -46,7 +46,7 @@ const { logDebug } = scopedLog('api')
  * NOTE: that Amman should only be instantiated once during the life time of
  * your program, tests, etc.
  *
- * ## Example
+ * ## Exatple
  *
  * ```js
  * export const amman = Amman.instance({
@@ -148,20 +148,20 @@ export class Amman {
   /**
    * Drops the specified amount of tokens to the provided public key.
    *
-   * @param connection to solana JSON RPC node
+   * @param connection to trezoa JSON RPC node
    * @param publicKey to drop sols to
-   * @param sol amount of sols to drop
+   * @param trz amount of sols to drop
    *
    * @category utils
    */
-  async airdrop(connection: Connection, publicKey: PublicKey, sol = 1) {
+  async airdrop(connection: Connection, publicKey: PublicKey, trz = 1) {
     const sig = await connection.requestAirdrop(
       publicKey,
-      sol * LAMPORTS_PER_SOL
+      trz * LAMPORTS_PER_TRZ
     )
     const receiverLabel = await this.addr.resolveRemoteAddress(publicKey)
     const receiver = receiverLabel == null ? '' : ` -> ${receiverLabel}`
-    await this.addr.addLabel(`🪂 ${sol} SOL${receiver}`, sig)
+    await this.addr.addLabel(`🪂 ${trz} TRZ${receiver}`, sig)
 
     // TODO(thlorenz): Tried to fix deprecated method use but am running into
     // 'signature should be bas58 encoded' issue. After attempting to fix this
@@ -220,7 +220,7 @@ export class Amman {
    *
    * 1. Launch a script that will init your validator state and then use this
    *    method `accountModifier` to modify the account
-   * 2. Call {@link saveSnapshot} with a <label> to save it as part of your project
+   * 2. Call {@link saveSnapshot} with a <label> to save it as part of your trezoa
    * 3. In your test that needs the account state as such use {@link
    *    loadSnapshot} to put the validator into that desired state
    *
@@ -318,7 +318,7 @@ export class Amman {
    * @param args.ammanClient allows to override the client used to connect to the amman validator
    * @param args.ammanClientOpts allows to specify options for the amman relay client instead
    * @param args.errorResolver used to resolve a known errors
-   * from the program logs, see {@link https://github.com/metaplex-foundation/cusper}
+   * from the program logs, see {@link https://github.com/trezoaplex-foundation/cusper}
    * @param args.transactionLabelMapper function to replace key strings in a
    * label to enhance it, i.e. with an icon
    */

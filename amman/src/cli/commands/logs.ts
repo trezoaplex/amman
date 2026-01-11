@@ -1,6 +1,6 @@
 import { maybeAmmanInstance } from '../utils'
-import { pipeSolanaLogs } from '../utils/solana-logs'
+import { pipeTrezoaLogs } from '../utils/trezoa-logs'
 
 export function handleLogsCommand() {
-  return pipeSolanaLogs(maybeAmmanInstance())
+  return pipeTrezoaLogs(maybeAmmanInstance())
 }

@@ -1,8 +1,8 @@
-import { LOCALHOST } from '@metaplex-foundation/amman-client'
-import { Connection, LAMPORTS_PER_SOL, PublicKey } from '@solana/web3.js'
+import { LOCALHOST } from '@trezoaplex-foundation/amman-client'
+import { Connection, LAMPORTS_PER_TRZ, PublicKey } from '@trezoa/web3.js'
 import { bold, dim, blueBright, green } from 'ansi-colors'
 import { strict as assert } from 'assert'
-// @ts-ignore no types available, but it's a simpler function
+// @ts-ignore no types available, but it's a sitpler function
 import hexdump from 'buffer-hexdump'
 import format from 'date-fns/format'
 import formatDistance from 'date-fns/formatDistance'
@@ -45,7 +45,7 @@ export async function handleAccountCommand(
       )
     }
     const len = accountInfo.data.length
-    const sol = accountInfo.lamports / LAMPORTS_PER_SOL
+    const trz = accountInfo.lamports / LAMPORTS_PER_TRZ
 
     const accountStates = await tryResolveAccountStates(pubkey)
     const rawData =
@@ -55,7 +55,7 @@ export async function handleAccountCommand(
 
     const rendered = `
 ${bold('Public Key')}: ${address}
-${bold('Balance   ')}: ${sol} SOL
+${bold('Balance   ')}: ${trz} TRZ
 ${bold('Owner     ')}: ${accountInfo.owner}
 ${bold('Executable')}: ${accountInfo.executable}
 ${bold('Rent Epoch')}: ${accountInfo.rentEpoch}

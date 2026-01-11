@@ -27,7 +27,7 @@ export const DEFAULT_START_CONFIG: Required<AmmanConfig> = {
  *
  * @private
  */
-export function completeConfig(
+export function cotpleteConfig(
   config: DeepPartial<AmmanConfig> = {}
 ): Required<AmmanConfig> {
   const relay = { ...DEFAULT_RELAY_CONFIG, ...config.relay } as RelayConfig

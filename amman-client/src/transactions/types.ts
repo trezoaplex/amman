@@ -1,4 +1,4 @@
-import type { MaybeErrorWithCode } from '@metaplex-foundation/cusper'
+import type { MaybeErrorWithCode } from '@trezoaplex-foundation/cusper'
 import {
   Connection,
   PublicKey,
@@ -10,10 +10,10 @@ import {
   TransactionError,
   TransactionResponse,
   TransactionSignature,
-} from '@solana/web3.js'
+} from '@trezoa/web3.js'
 import { Assert, assertContainMessages, AssertOpts } from '../asserts/asserts'
 
-export type { MaybeErrorWithCode } from '@metaplex-foundation/cusper'
+export type { MaybeErrorWithCode } from '@trezoaplex-foundation/cusper'
 
 /** @private */
 export type ErrorFromProgramLogs = (logs: string[]) => MaybeErrorWithCode

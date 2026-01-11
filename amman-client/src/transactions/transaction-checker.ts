@@ -1,9 +1,9 @@
-import type { ErrorResolver } from '@metaplex-foundation/cusper'
+import type { ErrorResolver } from '@trezoaplex-foundation/cusper'
 import {
   Connection,
   TransactionResponse,
   TransactionSignature,
-} from '@solana/web3.js'
+} from '@trezoa/web3.js'
 import { strict as assert } from 'assert'
 import {
   Assert,
@@ -55,7 +55,7 @@ export class TransactionChecker {
   ) {}
 
   /**
-   * Asserts that the transaction to completed successfully.
+   * Asserts that the transaction to cotpleted successfully.
    *
    * @param msgRxs if provided it is verified that the logs match all these {@link RegExp}es
    * @category transactions

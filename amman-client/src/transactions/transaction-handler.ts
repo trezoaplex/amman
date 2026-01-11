@@ -1,11 +1,11 @@
-import type { ErrorResolver } from '@metaplex-foundation/cusper'
+import type { ErrorResolver } from '@trezoaplex-foundation/cusper'
 import {
   ConfirmOptions,
   Connection,
   Keypair,
   Signer,
   Transaction,
-} from '@solana/web3.js'
+} from '@trezoa/web3.js'
 import { AddressLabels } from '../diagnostics/address-labels'
 import { ConfirmedTransactionAssertablePromise } from './confirmed-transaction-assertable-promise'
 import { defaultConfirmOptions } from './consts'
@@ -22,7 +22,7 @@ function defaultTransactionLabelMapper(label: string) {
  * A {@link TransactionHandler} backed by a payer {@link Keypair}.
  * @category transactions
  */
-export class PayerTransactionHandler implements TransactionHandler {
+export class PayerTransactionHandler itplements TransactionHandler {
   /**
    * Creates a {@link PayerTransactionHandler}.
    *

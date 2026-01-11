@@ -1,12 +1,12 @@
-import { LAMPORTS_PER_SOL } from '@solana/web3.js'
+import { LAMPORTS_PER_TRZ } from '@trezoa/web3.js'
 import BN from 'bn.js'
 
 // TODO(thlorenz): Copied from SDK for now until a version with those types is published
 // -----------------
-// Metaplex Plugin
+// Trezoaplex Plugin
 // -----------------
-export type MetaplexPlugin = {
-  install(metaplex: any /* Metaplex */): any
+export type TrezoaplexPlugin = {
+  install(trezoaplex: any /* Trezoaplex */): any
 }
 
 // -----------------
@@ -14,25 +14,25 @@ export type MetaplexPlugin = {
 // -----------------
 export type StorageDriver = {
   getUploadPrice: (bytes: number) => Promise<Amount>
-  upload: (file: MetaplexFile) => Promise<string>
-  uploadAll?: (files: MetaplexFile[]) => Promise<string[]>
-  download?: (uri: string, options?: RequestInit) => Promise<MetaplexFile>
+  upload: (file: TrezoaplexFile) => Promise<string>
+  uploadAll?: (files: TrezoaplexFile[]) => Promise<string[]>
+  download?: (uri: string, options?: RequestInit) => Promise<TrezoaplexFile>
 }
 
 // -----------------
-// MetaplexFile
+// TrezoaplexFile
 // -----------------
-export type MetaplexFile = Readonly<{
+export type TrezoaplexFile = Readonly<{
   buffer: Buffer
   fileName: string
   displayName: string
   uniqueName: string
   contentType: string | null
   extension: string | null
-  tags: MetaplexFileTag[]
+  tags: TrezoaplexFileTag[]
 }>
 
-export type MetaplexFileTag = { name: string; value: string }
+export type TrezoaplexFileTag = { name: string; value: string }
 
 // -----------------
 // Amount
@@ -47,13 +47,13 @@ export type BasisPoints = Opaque<BN, 'BasisPoints'>
 export type Currency = {
   symbol: string
   decimals: number
-  namespace?: 'spl-token'
+  namespace?: 'tpl-token'
 }
 
 export type Opaque<T, K> = T & { __opaque__: K }
 
-export const SOL = {
-  symbol: 'SOL',
+export const TRZ = {
+  symbol: 'TRZ',
   decimals: 9,
 }
 
@@ -71,11 +71,11 @@ export const amount = (
 }
 
 export const lamports = (lamports: number | BN): Amount => {
-  return amount(lamports, SOL)
+  return amount(lamports, TRZ)
 }
 
-export const sol = (sol: number): Amount => {
-  return lamports(sol * LAMPORTS_PER_SOL)
+export const trz = (trz: number): Amount => {
+  return lamports(trz * LAMPORTS_PER_TRZ)
 }
 
 export const toBasisPoints = (value: number | BN): BasisPoints => {

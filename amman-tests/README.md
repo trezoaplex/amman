@@ -5,7 +5,7 @@ with amman once it is started up. Thus they are fully end-to-end.
 
 ## Running
 
-Run tests simply via `yarn test` executed from the root folder of this test package.
+Run tests sitply via `yarn test` executed from the root folder of this test package.
 
 It leverages `esbuild-runner` to run the TypeScript code directly (building on the fly) which
 makes it easier to run them repeatedly as well as reach into nested modules of the packages it

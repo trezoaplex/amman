@@ -1,4 +1,4 @@
-import { Keypair } from '@solana/web3.js'
+import { Keypair } from '@trezoa/web3.js'
 import { strict as assert } from 'assert'
 import io, { Socket } from 'socket.io-client'
 import { PersistedAccountInfo } from '../assets/persistence'
@@ -86,7 +86,7 @@ const AMMAN_NOT_RUNNING_ERROR =
   'instantiate amman via `const amman = Amnnan.instance({ connectClient: false })`'
 
 /** @private */
-export class ConnectedAmmanClient implements AmmanClient {
+export class ConnectedAmmanClient itplements AmmanClient {
   private readonly socket: Socket
   private readonly ack: boolean
   private _reqId = 0
@@ -242,7 +242,7 @@ export class ConnectedAmmanClient implements AmmanClient {
 
         const snapshotDir = reply.result
         assert(snapshotDir != null, 'expected either error or snapshotDir')
-        logDebug('Completed snapshot at %s', snapshotDir)
+        logDebug('Cotpleted snapshot at %s', snapshotDir)
         resolve(snapshotDir)
       }
     )
@@ -272,7 +272,7 @@ export class ConnectedAmmanClient implements AmmanClient {
 
         const { accountPath } = reply.result
         assert(accountPath != null, 'expected either error or accountPath')
-        logDebug('Completed saving account at %s', accountPath)
+        logDebug('Cotpleted saving account at %s', accountPath)
         resolve(accountPath)
       }
     )
@@ -459,7 +459,7 @@ export class ConnectedAmmanClient implements AmmanClient {
 }
 
 /** @private */
-export class DisconnectedAmmanClient implements AmmanClient {
+export class DisconnectedAmmanClient itplements AmmanClient {
   clearAddressLabels(): void {}
   clearTransactions(): void {}
   addAddressLabels(_labels: Record<string, string>): Promise<void> {

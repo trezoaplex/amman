@@ -1,5 +1,5 @@
 {
-  "name": "@metaplex-foundation/amman-tests",
+  "name": "@trezoaplex-foundation/amman-tests",
   "version": "0.0.0",
   "description": "Tests for amman.",
   "scripts": {
@@ -21,12 +21,12 @@
     "registry": "https://registry.npmjs.org"
   },
   "dependencies": {
-    "@metaplex-foundation/amman": "*",
-    "@metaplex-foundation/amman-client": "*",
+    "@trezoaplex-foundation/amman": "*",
+    "@trezoaplex-foundation/amman-client": "*",
     "axios": "^0.27.2"
   },
   "devDependencies": {
-    "@solana/web3.js": "^1.48.0",
+    "@trezoa/web3.js": "^1.48.0",
     "@types/tape": "^4.13.2",
     "esbuild": "^0.14.49",
     "esbuild-runner": "^2.2.1",

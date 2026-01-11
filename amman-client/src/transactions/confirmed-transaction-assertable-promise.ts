@@ -19,7 +19,7 @@ Otherwise transaction errors go unhandled.
 
 NOTE: that when no 'skipPreflight' option is provided then it defaults to 'true'.
 
-## Examples:
+## Exatples:
 
   await txHandler.sendAndConfirmTransaction(
     tx,
@@ -56,7 +56,7 @@ type ConfirmedTransactionAssertablePromiseOpts = {
  */
 export class ConfirmedTransactionAssertablePromise
   extends Promise<ConfirmedTransactionDetails>
-  implements ConfirmedTransactionAsserts
+  itplements ConfirmedTransactionAsserts
 {
   private calledAssert: boolean
   private transactionLabel?: string
@@ -94,7 +94,7 @@ ${this.errorStack}`
   }
 
   /**
-   * Call this if you expect the transaction to complete successfully.
+   * Call this if you expect the transaction to cotplete successfully.
    *
    * @param msgRxs if provided it is verified that the logs match all these {@link RegExp}es
    * @category transactions
@@ -138,7 +138,7 @@ ${this.errorStack}`
 
   /**
    * Call this if you expect sending/confirming the transaction throws an error.
-   * One example for this is failing signature verification.
+   * One exatple for this is failing signature verification.
    *
    * @param errOrRx either the {@link Error} type expected to be thrown or same as {@link msgRx}
    * @param msgRx if provided it is verified that the error string matches this {@link RegExp}

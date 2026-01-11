@@ -1,7 +1,7 @@
 {
-  "name": "@metaplex-foundation/amman",
+  "name": "@trezoaplex-foundation/amman",
   "version": "0.12.1",
-  "description": "A modern mandatory toolbelt to help test solana SDK libraries and apps on a locally running validator.",
+  "description": "A modern mandatory toolbelt to help test trezoa SDK libraries and apps on a locally running validator.",
   "main": "dist/amman.js",
   "types": "dist/amman.d.ts",
   "bin": {
@@ -32,7 +32,7 @@
     "dist/**/*"
   ],
   "keywords": [
-    "solana",
+    "trezoa",
     "blockchain",
     "test",
     "tools",
@@ -43,9 +43,9 @@
     "registry": "https://registry.npmjs.org"
   },
   "dependencies": {
-    "@metaplex-foundation/amman-client": "^0.2.0",
-    "@solana/spl-token": "^0.2.0",
-    "@solana/web3.js": "^1.63.1",
+    "@trezoaplex-foundation/amman-client": "^0.2.0",
+    "@trezoa/tpl-token": "^0.2.0",
+    "@trezoa/web3.js": "^1.63.1",
     "ansi-colors": "^4.1.1",
     "bn.js": "^5.2.0",
     "buffer-hexdump": "^1.0.0",

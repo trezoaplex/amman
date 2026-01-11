@@ -6,8 +6,8 @@ import {
 } from './consts'
 import {
   Amount,
-  MetaplexFile,
-  MetaplexPlugin,
+  TrezoaplexFile,
+  TrezoaplexPlugin,
   sol,
   StorageDriver,
 } from './sdk-types'
@@ -17,15 +17,15 @@ const { logError, logDebug } = scopedLog('mock-storage')
 export const ammanMockStorage = (
   storageId?: string,
   costPerByte?: number
-): MetaplexPlugin => ({
-  install(metaplex: any /* Metaplex */) {
+): TrezoaplexPlugin => ({
+  install(metaplex: any /* Trezoaplex */) {
     const driver = AmmanMockStorageDriver.create(storageId, costPerByte)
     metaplex.storage().setDriver(driver)
   },
 })
 
-export class AmmanMockStorageDriver implements StorageDriver {
-  private cache: Record<string, MetaplexFile> = {}
+export class AmmanMockStorageDriver itplements StorageDriver {
+  private cache: Record<string, TrezoaplexFile> = {}
 
   readonly baseResourceUrl: string
   readonly baseUploadUrl: string
@@ -45,7 +45,7 @@ export class AmmanMockStorageDriver implements StorageDriver {
     return Promise.resolve(amount)
   }
 
-  upload: (file: MetaplexFile) => Promise<string> = async (file) => {
+  upload: (file: TrezoaplexFile) => Promise<string> = async (file) => {
     const resourceName = file.uniqueName
     const uploadUri = `${this.baseUploadUrl}/${resourceName}`
     const resourceUri = `${this.baseResourceUrl}/${resourceName}`
@@ -60,11 +60,11 @@ export class AmmanMockStorageDriver implements StorageDriver {
     return resourceUri
   }
 
-  uploadAll: (files: MetaplexFile[]) => Promise<string[]> = async (files) => {
+  uploadAll: (files: TrezoaplexFile[]) => Promise<string[]> = async (files) => {
     return Promise.all(files.map(this.upload))
   }
 
-  download: (uri: string, options?: RequestInit) => Promise<MetaplexFile> = (
+  download: (uri: string, options?: RequestInit) => Promise<TrezoaplexFile> = (
     uri,
     _options
   ) => {

@@ -1,0 +1,32 @@
+name: Install Trezoa
+
+inputs:
+  trezoa_version:
+    description: Version of Trezoa to install
+    required: true
+
+runs:
+  using: "composite"
+  steps:
+    - name: Cache Trezoa Install
+      id: cache-trezoa-install
+      uses: actions/cache@v3
+      with:
+        path: "/home/runner/.local/share/trezoa/"
+        key: ${{ runner.os }}-trezoa-install-cache-v${{ inputs.trezoa_version  }}
+
+    - name: Install Trezoa
+      if: steps.cache-trezoa-install.outputs.cache-hit != 'true'
+      run: |
+        sh -c "$(curl -sSfL https://release.trezoa.com/v${{ inputs.trezoa_version }}/install)"
+      shell: bash
+
+    - name: Add Trezoa bin to Path
+      run: |
+        echo "$HOME/.local/share/trezoa/install/active_release/bin" >> $GITHUB_PATH
+      shell: bash
+
+    - name: Verify Trezoa install
+      run: |
+        trezoa --version
+      shell: bash

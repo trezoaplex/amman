@@ -1,18 +1,18 @@
 import {
   Connection,
   Keypair,
-  LAMPORTS_PER_SOL,
+  LAMPORTS_PER_TRZ,
   PublicKey,
   SystemProgram,
   Transaction,
-} from '@solana/web3.js'
+} from '@trezoa/web3.js'
 import waitOn from 'wait-on'
 import { logDebug } from '../utils'
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
-async function airdrop(connection: Connection, publicKey: PublicKey, sol = 1) {
-  const sig = await connection.requestAirdrop(publicKey, sol * LAMPORTS_PER_SOL)
+async function airdrop(connection: Connection, publicKey: PublicKey, trz = 1) {
+  const sig = await connection.requestAirdrop(publicKey, trz * LAMPORTS_PER_TRZ)
   const signatureResult = await connection.confirmTransaction(sig)
   return { signature: sig, signatureResult }
 }
@@ -74,7 +74,7 @@ async function ensureFees(
   const confirmedTx = await connection.getTransaction(sig)
 
   if (confirmedTx?.meta?.fee === 0) {
-    logDebug('Transaction completed without charging fees, trying again ...')
+    logDebug('Transaction cotpleted without charging fees, trying again ...')
     await sleep(2000)
     return ensureFees(connectionURL, payer)
   }

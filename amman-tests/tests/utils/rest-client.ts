@@ -1,8 +1,8 @@
-import { AmmanRequest, RelayReply } from '@metaplex-foundation/amman-client'
+import { AmmanRequest, RelayReply } from '@trezoaplex-foundation/amman-client'
 import {
   AmmanRelayRoutes,
   ammanRelayRoutes,
-} from '@metaplex-foundation/amman/src/relay/routes'
+} from '@trezoaplex-foundation/amman/src/relay/routes'
 
 import axios, { AxiosError } from 'axios'
 

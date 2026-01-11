@@ -1,5 +1,5 @@
 {
-  "name": "@metaplex-foundation/amman-client",
+  "name": "@trezoaplex-foundation/amman-client",
   "version": "0.2.4",
   "description": "Client piece of amman which supports with the running validator, relay and storage.",
   "main": "dist/amman-client.js",
@@ -30,7 +30,7 @@
     "dist/**/*"
   ],
   "keywords": [
-    "solana",
+    "trezoa",
     "blockchain",
     "test",
     "tools",
@@ -41,9 +41,9 @@
     "registry": "https://registry.npmjs.org"
   },
   "dependencies": {
-    "@metaplex-foundation/cusper": "^0.0.2",
-    "@solana/spl-token-registry": "^0.2.2405",
-    "@solana/web3.js": "^1.66.2",
+    "@trezoaplex-foundation/cusper": "^0.0.2",
+    "@trezoa/tpl-token-registry": "^0.2.2405",
+    "@trezoa/web3.js": "^1.66.2",
     "bn.js": "^5.2.1",
     "debug": "^4.3.3",
     "js-sha3": "^0.8.0",

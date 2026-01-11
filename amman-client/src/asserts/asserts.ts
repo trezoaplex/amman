@@ -1,4 +1,4 @@
-import { TransactionResponse, TransactionSignature } from '@solana/web3.js'
+import { TransactionResponse, TransactionSignature } from '@trezoa/web3.js'
 import { AMMAN_EXPLORER } from '../consts'
 import type {
   ConfirmedTransactionDetails,
@@ -88,7 +88,7 @@ export function assertTransactionSummary(
 }
 
 /**
- * Asserts that a transaction completed successfully and optionally checks for
+ * Asserts that a transaction cotpleted successfully and optionally checks for
  * messages in the transaction logs.
  *
  */

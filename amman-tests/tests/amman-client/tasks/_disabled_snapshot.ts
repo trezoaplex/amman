@@ -15,12 +15,12 @@
 // tested yet
 import spok from 'spok'
 import test from 'tape'
-import { Amman, LOCALHOST } from '@metaplex-foundation/amman-client'
+import { Amman, LOCALHOST } from '@trezoaplex-foundation/amman-client'
 import { killAmman, launchAmman, relayClient } from '../../utils/launch'
 
 import os from 'os'
-import { Connection, LAMPORTS_PER_SOL, PublicKey } from '@solana/web3.js'
-import { AmmanState } from '@metaplex-foundation/amman/src/validator/types'
+import { Connection, LAMPORTS_PER_TRZ, PublicKey } from '@trezoa/web3.js'
+import { AmmanState } from '@trezoaplex-foundation/amman/src/validator/types'
 
 const tmpdir = os.tmpdir()
 const address = 'A15Y2eoMNGeX4516TYTaaMErwabCrf9AB9mrzFohdQJz'
@@ -34,7 +34,7 @@ if (!DISABLED) {
     let state: AmmanState
 
     const amman = Amman.instance()
-    const SOL = 666
+    const TRZ = 666
 
     t.test('airdrop: start amman', async (_) => {
       state = await launchAmman({
@@ -44,13 +44,13 @@ if (!DISABLED) {
 
     t.test('airdrop: to the payer', async (t) => {
       let connection: Connection | null = new Connection(LOCALHOST, 'confirmed')
-      const { signature } = await amman.airdrop(connection, pubkey, SOL)
-      t.ok(signature.length >= 87, 'completes with valid transaction signature')
+      const { signature } = await amman.airdrop(connection, pubkey, TRZ)
+      t.ok(signature.length >= 87, 'cotpletes with valid transaction signature')
 
       const account = await connection.getAccountInfo(pubkey, 'confirmed')
       t.equal(
         account?.lamports,
-        LAMPORTS_PER_SOL * SOL,
+        LAMPORTS_PER_TRZ * TRZ,
         'account now exists with the airdropped Sol'
       )
       connection = null

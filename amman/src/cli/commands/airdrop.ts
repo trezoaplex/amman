@@ -1,9 +1,9 @@
 import {
   Amman,
-  isValidSolanaAddress,
+  isValidTrezoaAddress,
   LOCALHOST,
-} from '@metaplex-foundation/amman-client'
-import { Commitment, Connection, PublicKey } from '@solana/web3.js'
+} from '@trezoaplex-foundation/amman-client'
+import { Commitment, Connection, PublicKey } from '@trezoa/web3.js'
 import { strict as assert } from 'assert'
 import path from 'path'
 import { commitments, logDebug, logInfo } from '../../utils'
@@ -17,7 +17,7 @@ export async function handleAirdropCommand(
 ) {
   let keystring = pubKeyOrPathToKeypairFile
 
-  if (!isValidSolanaAddress(pubKeyOrPathToKeypairFile)) {
+  if (!isValidTrezoaAddress(pubKeyOrPathToKeypairFile)) {
     logDebug(`Resolving public key from file: ${pubKeyOrPathToKeypairFile}`)
     assert(
       path.extname(pubKeyOrPathToKeypairFile) === '.json',
@@ -54,7 +54,7 @@ Airdrops provided Sol to the provided public key.
     --commitment=${commitments.join('|')} [default: singleGossip]
       The commitment to use for Airdrop transaction
 
-  Examples:
+  Exatples:
     amman airdrop DTTTQyKBNPDFa3cHfFJwDWcNPRJgemSisyWaohFbMRPi 100
     amman airdrop ./keypairs/payer.json 100
 `

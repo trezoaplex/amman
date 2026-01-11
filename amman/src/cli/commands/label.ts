@@ -1,4 +1,4 @@
-import { Amman } from '@metaplex-foundation/amman-client'
+import { Amman } from '@trezoaplex-foundation/amman-client'
 import { strict as assert } from 'assert'
 
 export async function handleLabelCommand(labels: string[]) {
@@ -27,7 +27,7 @@ Adds the provided PublicKey labels to amman.
   Usage:
     amman label:key label1 label2:value2..labelN:valueN
 
-  Examples:
+  Exatples:
     amman label payer:DTTTQyKBNPDFa3cHfFJwDWcNPRJgemSisyWaohFbMRPi
     amman label payer:DTTTQyKBNPDFa3cHfFJwDWcNPRJgemSisyWaohFbMRPi mint:3Qpz4ThuLZoera59FxF7SyqyxpFgYMaJknAJpEKX8m93
 `

@@ -1,11 +1,11 @@
 import path from 'path'
 import { AmmanConfig } from '../../types'
 import { logDebug, logError, logInfo } from '../../utils'
-import { completeConfig, DEFAULT_START_CONFIG } from '../../utils/config'
+import { cotpleteConfig, DEFAULT_START_CONFIG } from '../../utils/config'
 import { canAccess } from '../../utils/fs'
 import { initValidator } from '../../validator'
 import { cliAmmanInstance } from '../utils'
-import { pipeSolanaLogs } from '../utils/solana-logs'
+import { pipeTrezoaLogs } from '../utils/trezoa-logs'
 
 export type StartCommandArgs = {
   config?: string
@@ -38,7 +38,7 @@ export async function handleStartCommand(args: StartCommandArgs) {
     await initValidator(config, args.forceClone)
 
     if (config.streamTransactionLogs) {
-      pipeSolanaLogs(cliAmmanInstance())
+      pipeTrezoaLogs(cliAmmanInstance())
     }
     return { needHelp: false }
   } catch (err: any) {
@@ -53,11 +53,11 @@ async function resolveConfig({ config }: StartCommandArgs): Promise<{
 }> {
   if (config == null) {
     const { config: localConfig, configPath } = await tryLoadLocalConfigRc()
-    return { config: completeConfig(localConfig), configPath }
+    return { config: cotpleteConfig(localConfig), configPath }
   } else {
     const configPath = path.resolve(config)
     return {
-      config: completeConfig(require(configPath)),
+      config: cotpleteConfig(require(configPath)),
       configPath,
     }
   }
@@ -87,7 +87,7 @@ A config should be aJavaScript module exporting at a minimum 'validator' with an
 
 If no config is provided, a local .ammanrc.js will be used, falling back to a default config if not found.
 
-killRunningValidators: if true will kill any solana-test-validators currently running on the system.
+killRunningValidators: if true will kill any trezoa-test-validators currently running on the system.
 
 programs: bpf programs which should be loaded into the test validator
 
@@ -95,7 +95,7 @@ jsonRpcUrl: the URL at which the test validator should listen for JSON RPC reque
 
 websocketUrl: for the RPC websocket
 
-ledgerDir: where the solana test validator writes the ledger
+ledgerDir: where the trezoa test validator writes the ledger
 
 resetLedger: if true the ledger is reset to genesis at startup
 

@@ -1,5 +1,5 @@
-// https://raw.githubusercontent.com/solana-labs/solana/cd09390367d2ac66e2269a39cd40c4b3097c6732/explorer/src/utils/program-err.ts
-import { TransactionError } from '@solana/web3.js'
+// https://raw.githubusercontent.com/trezoa-labs/trezoa/cd09390367d2ac66e2269a39cd40c4b3097c6732/explorer/src/utils/program-err.ts
+import { TransactionError } from '@trezoa/web3.js'
 
 const instructionErrorMessage: Map<string, string> = new Map([
   ['GenericError', 'generic instruction error'],
@@ -81,7 +81,7 @@ const instructionErrorMessage: Map<string, string> = new Map([
     'ProgramEnvironmentSetupFailure',
     'Failed to create program execution environment',
   ],
-  ['ProgramFailedToComplete', 'Program failed to complete'],
+  ['ProgramFailedToCotplete', 'Program failed to cotplete'],
   ['ProgramFailedToCompile', 'Program failed to compile'],
   ['Immutable', 'Account is immutable'],
   ['IncorrectAuthority', 'Incorrect authority provided'],

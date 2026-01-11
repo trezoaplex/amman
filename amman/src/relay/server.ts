@@ -33,8 +33,8 @@ import {
   AddressLabelsResult,
   AccountStatesResult,
   RelayAccountState,
-} from '@metaplex-foundation/amman-client'
-import { AccountInfo, Keypair } from '@solana/web3.js'
+} from '@trezoaplex-foundation/amman-client'
+import { AccountInfo, Keypair } from '@trezoa/web3.js'
 import { createServer, Server as HttpServer } from 'http'
 import { AddressInfo } from 'net'
 import { Server, Socket } from 'socket.io'
@@ -51,7 +51,7 @@ import { RestServer } from './rest-server'
 const { logDebug, logTrace } = scopedLog('relay')
 
 /**
- * A simple socket.io server which communicates to the Amman Explorere as well as accepting connections
+ * A sitple socket.io server which communicates to the Amman Explorere as well as accepting connections
  * from other clients, i.e. via an {@link AmmanClient} which tests can use to communicate via the amman API.
  *
  * @private

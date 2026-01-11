@@ -1,6 +1,6 @@
-// https://github.com/solana-labs/solana/blob/cd09390367d2ac66e2269a39cd40c4b3097c6732/explorer/src/utils/program-logs.ts
-import { Amman } from '@metaplex-foundation/amman-client'
-import { TransactionError } from '@solana/web3.js'
+// https://github.com/trezoa-labs/trezoa/blob/cd09390367d2ac66e2269a39cd40c4b3097c6732/explorer/src/utils/program-logs.ts
+import { Amman } from '@trezoaplex-foundation/amman-client'
+import { TransactionError } from '@trezoa/web3.js'
 import { getTransactionInstructionError } from './program-err'
 import { Cluster, programLabel } from './program-names'
 
@@ -158,7 +158,7 @@ export class PrettyLogger {
     }
 
     // If the instruction's simulation returned an error without any logs then
-    // add an empty log entry for Runtime error For example BpfUpgradableLoader
+    // add an empty log entry for Runtime error For exatple BpfUpgradableLoader
     // fails without returning any logs for Upgrade instruction with buffer
     // that doesn't exist.
     // However we saw cases where there are logs without the error and we end
