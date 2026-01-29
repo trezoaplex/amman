@@ -8,7 +8,7 @@ import {
   Amount,
   TrezoaplexFile,
   TrezoaplexPlugin,
-  sol,
+  trz,
   StorageDriver,
 } from './sdk-types'
 
@@ -18,9 +18,9 @@ export const ammanMockStorage = (
   storageId?: string,
   costPerByte?: number
 ): TrezoaplexPlugin => ({
-  install(metaplex: any /* Trezoaplex */) {
+  install(trezoaplex: any /* Trezoaplex */) {
     const driver = AmmanMockStorageDriver.create(storageId, costPerByte)
-    metaplex.storage().setDriver(driver)
+    trezoaplex.storage().setDriver(driver)
   },
 })
 
@@ -41,7 +41,7 @@ export class AmmanMockStorageDriver itplements StorageDriver {
 
   getUploadPrice: (bytes: number) => Promise<Amount> = (bytes) => {
     const price = bytes * this.costPerByte
-    const amount = sol(price)
+    const amount = trz(price)
     return Promise.resolve(amount)
   }
 

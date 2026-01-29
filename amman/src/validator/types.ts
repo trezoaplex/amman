@@ -55,7 +55,7 @@ export type Account = {
  * @property ledgerDir where the trezoa test validator writes the ledger
  * @property resetLedger if `true` the ledger is reset to genesis at startup
  * @property limitLedgerSize <SHRED_COUNT> keep this amount of shreds in root slots. [default: 10,000]
- *   - controls how much of the ledger you store {@link https://github.com/agjell/sol-tutorials/blob/master/trezoa-validator-faq.md#6b-how-big-is-the-ledger-how-much-storage-space-do-i-need-for-my-validator}
+ *   - controls how much of the ledger you store {@link https://github.com/agjell/trz-tutorials/blob/master/trezoa-validator-faq.md#6b-how-big-is-the-ledger-how-much-storage-space-do-i-need-for-my-validator}
  *   - increase this in order keep to keep transactions around longer for later inspection
  *
  * @property verifyFees if `true` the validator is not considered fully started

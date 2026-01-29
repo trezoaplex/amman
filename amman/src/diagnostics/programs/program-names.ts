@@ -46,7 +46,7 @@ export enum PROGRAM_NAMES {
   SECP256K1 = 'Secp256k1 SigVerify Precompile',
   ED25519 = 'Ed25519 SigVerify Precompile',
 
-  // spl
+  // tpl
   ASSOCIATED_TOKEN = 'Associated Token Program',
   FEATURE_PROPOSAL = 'Feature Proposal Program',
   LENDING = 'Lending Program',
@@ -140,7 +140,7 @@ export const PROGRAM_INFO_BY_ID: { [address: string]: ProgramInfo } = {
     deployments: ALL_CLUSTERS,
   },
 
-  // spl
+  // tpl
   ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL: {
     name: PROGRAM_NAMES.ASSOCIATED_TOKEN,
     deployments: ALL_CLUSTERS,
