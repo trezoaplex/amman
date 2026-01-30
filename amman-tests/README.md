@@ -12,7 +12,7 @@ makes it easier to run them repeatedly as well as reach into nested modules of t
 is testing.
 
 Additionally this allows quick navigation into the code of the respective package, i.e. instead
-of showing the definition file we can jump directly to the project code.
+of showing the definition file we can jump directly to the trezoa code.
 
 ## Caveats
 

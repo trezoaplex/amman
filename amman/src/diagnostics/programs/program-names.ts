@@ -1,4 +1,4 @@
-// https://github.com/trezoa-labs/trezoa/blob/cd09390367d2ac66e2269a39cd40c4b3097c6732/explorer/src/utils/tx.ts
+// https://github.com/trezoa-team/trezoa/blob/cd09390367d2ac66e2269a39cd40c4b3097c6732/explorer/src/utils/tx.ts
 import {
   SystemProgram,
   StakeProgram,

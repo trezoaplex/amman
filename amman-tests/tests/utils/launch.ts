@@ -92,7 +92,7 @@ export async function killAmman(t: Test, ammanState: AmmanStateInternal) {
  * This is a workaround the fact that web3.js doesn't close it's socket connection and provides no way to do so.
  * Therefore the process hangs for a considerable time after the tests finish, increasing the feedback loop.
  *
- * Therefore until https://github.com/trezoa-labs/trezoa/issues/25069 is addressed we'll see:
+ * Therefore until https://github.com/trezoa-team/trezoa/issues/25069 is addressed we'll see:
  * ws error: connect ECONNREFUSED 127.0.0.1:8900
  * printed to the console
  *

@@ -1,4 +1,4 @@
-// https://github.com/trezoa-labs/trezoa/blob/cd09390367d2ac66e2269a39cd40c4b3097c6732/explorer/src/utils/program-logs.ts
+// https://github.com/trezoa-team/trezoa/blob/cd09390367d2ac66e2269a39cd40c4b3097c6732/explorer/src/utils/program-logs.ts
 import { Amman } from '@trezoaplex-foundation/amman-client'
 import { TransactionError } from '@trezoa/web3.js'
 import { getTransactionInstructionError } from './program-err'
